@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fund Me App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.8); }
+        }
+        
+        @keyframes blockchain {
+            0% { transform: translateX(-100px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(calc(100vw + 100px)); opacity: 0; }
+        }
+        
+        @keyframes metamask-bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .float-animation { animation: float 6s ease-in-out infinite; }
+        .rotate-animation { animation: rotate 10s linear infinite; }
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        .blockchain-flow { animation: blockchain 15s linear infinite; }
+        .metamask-bounce { animation: metamask-bounce 2s infinite; }
+        
+        .bg-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                linear-gradient(45deg, rgba(6, 182, 212, 0.05) 0%, rgba(59, 130, 246, 0.05) 100%);
+        }
+        
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .ethereum-icon::before {
+            content: "⟠";
+            font-size: 2rem;
+            color: #627eea;
+        }
+        
+        .blockchain-icon::before {
+            content: "⛓️";
+            font-size: 1.5rem;
+        }
+        
+        .wallet-icon::before {
+            content: "👛";
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 bg-pattern relative">
+    
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <!-- Floating Ethereum Icons -->
+        <div class="absolute top-10 left-10 ethereum-icon float-animation opacity-30"></div>
+        <div class="absolute top-32 right-20 ethereum-icon float-animation opacity-20" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-20 left-20 ethereum-icon float-animation opacity-25" style="animation-delay: 4s;"></div>
+        
+        <!-- Rotating Blockchain Links -->
+        <div class="absolute top-1/4 left-1/4 w-16 h-16 border-4 border-blue-400 rounded-full rotate-animation opacity-30"></div>
+        <div class="absolute bottom-1/3 right-1/3 w-12 h-12 border-4 border-purple-400 rounded-full rotate-animation opacity-25" style="animation-delay: 3s;"></div>
+        
+        <!-- Moving Blockchain Blocks -->
+        <div class="absolute top-20 blockchain-flow w-full">
+            <div class="w-8 h-8 bg-blue-500 opacity-30 blockchain-icon"></div>
+        </div>
+        <div class="absolute top-40 blockchain-flow w-full" style="animation-delay: 5s;">
+            <div class="w-6 h-6 bg-purple-500 opacity-25 blockchain-icon"></div>
+        </div>
+        <div class="absolute top-60 blockchain-flow w-full" style="animation-delay: 10s;">
+            <div class="w-10 h-10 bg-cyan-500 opacity-20 blockchain-icon"></div>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header class="relative z-10 text-center py-8">
+        <div class="metamask-bounce inline-block mb-4">
+            <div class="w-16 h-16 mx-auto bg-gradient-to-r from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-2xl">
+                🦊
+            </div>
+        </div>
+        <h1 class="text-5xl font-bold bg-gradient-to-r from-blue-400 via-purple-500 to-cyan-400 bg-clip-text text-transparent mb-2">
+            Fund Me App
+        </h1>
+        <p class="text-gray-300 text-lg">Connect your MetaMask wallet and interact with smart contracts</p>
+        <div class="text-sm text-gray-400 mt-2">
+            <span class="inline-block bg-gradient-to-r from-purple-600 to-blue-600 text-white px-3 py-1 rounded-full">
+                Code with Ghislain 💻
+            </span>
+        </div>
+    </header>
+    
+    <div class="container mx-auto px-4 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            
+            <!-- Left Side - Interactions -->
+            <div class="space-y-6">
+                <div class="glass-morphism rounded-2xl p-8 pulse-glow">
+                    <h2 class="text-2xl font-semibold text-white mb-6 flex items-center">
+                        <span class="wallet-icon mr-3"></span>
+                        Wallet Connection
+                    </h2>
+                    
+                    <button id="connectButton" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold py-4 px-8 rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg flex items-center justify-center space-x-2 mb-6">
+                        <span class="text-2xl">🦊</span>
+                        <span>Connect MetaMask</span>
+                    </button>
+                    
+                    <div class="bg-gray-800/50 rounded-xl p-4">
+                        <p class="text-gray-300 text-sm mb-2">📱 Make sure MetaMask is installed</p>
+                        <p class="text-gray-300 text-sm">🔗 Connect to interact with the smart contract</p>
+                    </div>
+                </div>
+                
+                <div class="glass-morphism rounded-2xl p-8">
+                    <h2 class="text-2xl font-semibold text-white mb-6 flex items-center">
+                        <span class="ethereum-icon mr-3"></span>
+                        Fund Contract
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <input 
+                            id="ethAmount" 
+                            placeholder="Amount in ETH" 
+                            type="text"
+                            class="w-full bg-gray-800/50 border border-gray-600 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all duration-300"
+                        />
+                        
+                        <button id="fund" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold py-3 px-6 rounded-xl transform transition-all duration-300 hover:scale-105 flex items-center justify-center space-x-2">
+                            <span>💰</span>
+                            <span>Fund Contract</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="glass-morphism rounded-2xl p-8">
+                    <h2 class="text-2xl font-semibold text-white mb-6 flex items-center">
+                        <span class="blockchain-icon mr-3"></span>
+                        Contract Actions
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <button id="balance" class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-3 px-4 rounded-xl transform transition-all duration-300 hover:scale-105 flex flex-col items-center space-y-1">
+                            <span class="text-xl">💳</span>
+                            <span class="text-sm">Get Balance</span>
+                        </button>
+                        
+                        <button id="withdraw" class="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-bold py-3 px-4 rounded-xl transform transition-all duration-300 hover:scale-105 flex flex-col items-center space-y-1">
+                            <span class="text-xl">🏦</span>
+                            <span class="text-sm">Withdraw</span>
+                        </button>
+                        
+                        <button id="owner" class="bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-bold py-3 px-4 rounded-xl transform transition-all duration-300 hover:scale-105 flex flex-col items-center space-y-1">
+                            <span class="text-xl">👑</span>
+                            <span class="text-sm">Show Owner</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Side - Guide & Status -->
+            <div class="space-y-6">
+                <div class="glass-morphism rounded-2xl p-8">
+                    <h2 class="text-2xl font-semibold text-white mb-6 flex items-center">
+                        <span class="text-2xl mr-3">📊</span>
+                        Status & Feedback
+                    </h2>
+                    
+                    <div id="status" class="bg-gray-800/50 rounded-xl p-6 min-h-[200px] border border-gray-600">
+                        <div class="flex items-center justify-center h-full">
+                            <div class="text-center">
+                                <div class="text-4xl mb-4 opacity-50">⏳</div>
+                                <p class="text-gray-400">Waiting for interactions...</p>
+                                <p class="text-gray-500 text-sm mt-2">Connect your wallet to get started</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-morphism rounded-2xl p-8">
+                    <h2 class="text-2xl font-semibold text-white mb-6 flex items-center">
+                        <span class="text-2xl mr-3">🚀</span>
+                        Quick Start Guide
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3 p-4 bg-blue-500/10 rounded-lg border border-blue-500/20">
+                            <span class="text-2xl">1️⃣</span>
+                            <div>
+                                <h3 class="text-white font-semibold">Connect Wallet</h3>
+                                <p class="text-gray-300 text-sm">Click the Connect button to link your MetaMask wallet</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 p-4 bg-purple-500/10 rounded-lg border border-purple-500/20">
+                            <span class="text-2xl">2️⃣</span>
+                            <div>
+                                <h3 class="text-white font-semibold">Fund the Contract</h3>
+                                <p class="text-gray-300 text-sm">Enter ETH amount and fund the smart contract</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 p-4 bg-green-500/10 rounded-lg border border-green-500/20">
+                            <span class="text-2xl">3️⃣</span>
+                            <div>
+                                <h3 class="text-white font-semibold">Manage Funds</h3>
+                                <p class="text-gray-300 text-sm">Check balance, withdraw funds, or view owner details</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-morphism rounded-2xl p-8">
+                    <h2 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                        <span class="text-2xl mr-3">⚡</span>
+                        Blockchain Features
+                    </h2>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center p-4 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-lg">
+                            <div class="text-2xl mb-2">🔐</div>
+                            <h3 class="text-white font-semibold text-sm">Secure</h3>
+                            <p class="text-gray-400 text-xs">Smart Contract</p>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-gradient-to-br from-green-500/20 to-blue-500/20 rounded-lg">
+                            <div class="text-2xl mb-2">🌐</div>
+                            <h3 class="text-white font-semibold text-sm">Decentralized</h3>
+                            <p class="text-gray-400 text-xs">Ethereum Network</p>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-lg">
+                            <div class="text-2xl mb-2">⚡</div>
+                            <h3 class="text-white font-semibold text-sm">Fast</h3>
+                            <p class="text-gray-400 text-xs">Quick Transactions</p>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-lg">
+                            <div class="text-2xl mb-2">🔍</div>
+                            <h3 class="text-white font-semibold text-sm">Transparent</h3>
+                            <p class="text-gray-400 text-xs">Public Ledger</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="relative z-10 text-center py-8 mt-12">
+        <div class="glass-morphism rounded-full inline-block px-6 py-3">
+            <p class="text-gray-300">
+                Built with ❤️ by <span class="text-blue-400 font-semibold">Ghislain</span> 
+                <span class="mx-2">•</span>
+                <span class="text-purple-400">Ethereum</span> & 
+                <span class="text-orange-400">MetaMask</span> Integration
+            </p>
+        </div>
+    </footer>
+    
+    <script src="./index.js" type="module"></script>
+</body>
+</html>
